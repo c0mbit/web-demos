@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stavby &amp; Rekonstrukce PRO | Malíři, sádrokartony, koupelny &amp; zednické práce</title>
+  <meta name="description" content="Spolehlivé stavební práce, rekonstrukce bytů a domů, malování pokojů, sádrokartony, fasády a zednictví. Nezávazná kalkulace zdarma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] } } } }
+  </script>
+  <style>
+    details > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    .field-input:user-invalid { border-color: #dc2626; background-color: #fef2f2; }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .error-msg { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-20 md:pb-0">
+
+  <div class="bg-orange-600 text-white text-xs font-bold py-1.5 px-4 text-center">
+    UKÁZKOVÝ WEB PRO STAVEBNÍ PRÁCE, REKONSTRUKCE, MALÍŘE &amp; ZEDNÍKY — Na míru do 48 hodin
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-orange-500 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-trowel-bricks"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold">STAVBA <span class="text-orange-600">&amp; INTERIÉR</span></span>
+          <span class="block text-[11px] text-slate-500 font-medium">Rekonstrukce • Malby • Sádrokartony</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#sluzby" class="hover:text-orange-600 transition">Služby</a>
+        <a href="#realizace" class="hover:text-orange-600 transition">Před &amp; Po</a>
+        <a href="#cenik" class="hover:text-orange-600 transition">Ceník</a>
+        <a href="#kalkulace" class="hover:text-orange-600 transition">Kalkulace zdarma</a>
+      </nav>
+      <a href="tel:+420777123456" class="bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
+        <i class="fa-solid fa-phone mr-1.5"></i> +420 777 123 456
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-slate-900 text-white overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80"
+         alt="Stavební práce a rekonstrukce interiérů"
+         fetchpriority="high" width="1600" height="900"
+         class="absolute inset-0 w-full h-full object-cover opacity-30">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/85 to-slate-900/50"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-block bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+          Dodržujeme termíny i dohodnutý rozpočet
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold leading-[1.08] mb-5">
+          Rekonstrukce, malování a zednické práce <span class="text-orange-400">bez starostí.</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
+          Proměníme váš byt, koupelnu nebo rodinný dům s důrazem na detail a čistotu na stavbě. Zdarma přijedeme na zaměření a vypracujeme jasnou cenovou nabídku.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="#kalkulace" class="bg-orange-600 hover:bg-orange-500 text-white font-extrabold px-7 py-4 rounded-xl text-center transition shadow-lg">
+            Poptat zaměření zdarma
+          </a>
+          <a href="tel:+420777123456" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-4 rounded-xl text-center transition">
+            <i class="fa-solid fa-phone mr-2 text-orange-400"></i>Zavolat mistrovi
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-2xl">
+        <h2 class="text-lg font-extrabold mb-4">Proč si klienti vybírají nás</h2>
+        <ul class="space-y-3 text-sm text-slate-700">
+          <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-orange-600 mt-1"></i><span><strong>Pevná cena předem</strong> — žádná nečekaná navýšení během realizace.</span></li>
+          <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-orange-600 mt-1"></i><span><strong>Důkladné zakrytí a úklid</strong> — zakrýváme podlahy, nábytek a po práci předáváme čisto.</span></li>
+          <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-orange-600 mt-1"></i><span><strong>Záruka 36 měsíců</strong> na provedené stavební a malířské práce.</span></li>
+          <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-orange-600 mt-1"></i><span><strong>100+ hotových zakázek</strong> v regionu s hodnocením 4.9 ★.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After & Services -->
+  <section id="realizace" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div id="sluzby" class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-orange-600 text-xs font-bold uppercase tracking-widest">Naše práce v praxi</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Kompletní realizace interiérů i fasád</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="relative aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=900&q=80" alt="Zrekonstruovaný světlý obývací pokoj a podlahy" loading="lazy" width="900" height="675" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-slate-900/90 text-white text-[11px] font-bold px-3 py-1 rounded-full">PO REKONSTRUKCI</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-lg font-extrabold mb-1.5">Rekonstrukce bytů &amp; jáder</h3>
+          <p class="text-sm text-slate-600">Kompletní zdění, štuky, sádrokartonové podhledy, obklady, dlažby i pokládka vinylových podlah na klíč.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="relative aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80" alt="Profesionální malování interiérů a pokojů" loading="lazy" width="900" height="675" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-orange-600 text-white text-[11px] font-bold px-3 py-1 rounded-full">MALBY &amp; NÁTĚRY</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-lg font-extrabold mb-1.5">Malování pokojů &amp; stěrky</h3>
+          <p class="text-sm text-slate-600">Čisté malování bytů, kanceláří i schodišť, škrábání starých vrstev, penetrace a dekorační benátské stěrky.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="relative aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Moderní rodinný dům s novou fasádou" loading="lazy" width="900" height="675" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-slate-900/90 text-white text-[11px] font-bold px-3 py-1 rounded-full">EXTERIÉRY</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-lg font-extrabold mb-1.5">Fasády, zateplení &amp; zednictví</h3>
+          <p class="text-sm text-slate-600">Zateplování domů, opravy a nátěry fasád, zámková dlažba, ploty, opěrné zdi a drobné zednické úpravy.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="cenik" class="py-14 bg-white border-y border-slate-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold text-center mb-8">Orientační ceník prací</h2>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl divide-y divide-slate-200">
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Malování bílou barvou (2 vrstvy)</p><p class="text-xs text-slate-500">Včetně zakrytí podlah a drobného tmelení</p></div><span class="font-extrabold text-orange-600 whitespace-nowrap">od 75 Kč / m²</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Montáž sádrokartonového podhledu / příčky</p><p class="text-xs text-slate-500">Včetně tmelení a broušení do hladka</p></div><span class="font-extrabold text-orange-600 whitespace-nowrap">od 590 Kč / m²</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Pokládka obkladů a dlažby</p><p class="text-xs text-slate-500">Koupelny, kuchyně, chodby i terasy</p></div><span class="font-extrabold text-orange-600 whitespace-nowrap">od 680 Kč / m²</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Štukování a vyrovnání stěn</p><p class="text-xs text-slate-500">Jemný vnitřní štuk připravený k výmalbě</p></div><span class="font-extrabold text-orange-600 whitespace-nowrap">od 220 Kč / m²</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form -->
+  <section id="kalkulace" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-orange-400 text-xs font-bold uppercase tracking-widest">Nezávazná nabídka</span>
+        <h2 class="text-3xl font-extrabold mt-2 mb-4">Získejte kalkulaci do 24 hodin</h2>
+        <p class="text-slate-300 text-sm mb-6">Napište nám rozsah prací nebo rovnou zavolejte. Přijedeme na obhlídku zdarma a domluvíme termín.</p>
+        <p class="text-lg font-extrabold text-orange-400 mb-6"><i class="fa-solid fa-phone mr-2"></i><a href="tel:+420777123456">+420 777 123 456</a></p>
+        <div class="space-y-3">
+          <details class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+            <summary class="font-bold text-sm"><span>Zajišťujete i nákup a dovoz materiálu?</span><i class="fa-solid fa-chevron-down chevron text-orange-400 text-xs"></i></summary>
+            <p class="text-xs text-slate-300 mt-2">Ano, veškerý stavební materiál i barvy nakoupíme za velkoobchodní ceny a přivezeme přímo na stavbu.</p>
+          </details>
+          <details class="bg-slate-800 border border-slate-700 rounded-xl p-4">
+            <summary class="font-bold text-sm"><span>Zajistíte i odvoz suti a starého vybavení?</span><i class="fa-solid fa-chevron-down chevron text-orange-400 text-xs"></i></summary>
+            <p class="text-xs text-slate-300 mt-2">Samozřejmě, kompletní likvidaci suti a odpadu na sběrném dvoře vyřídíme za vás.</p>
+          </details>
+        </div>
+      </div>
+
+      <form id="quote-form" class="bg-white text-slate-900 rounded-2xl p-6 space-y-4 shadow-2xl" novalidate>
+        <h3 class="text-lg font-extrabold">Poptávka stavebních prací</h3>
+        <div>
+          <label for="q-type" class="block text-xs font-bold text-slate-700 mb-1">Typ zakázky</label>
+          <select id="q-type" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm">
+            <option>Malování pokojů / bytu</option>
+            <option>Rekonstrukce koupelny / bytu</option>
+            <option>Sádrokartony a podhledy</option>
+            <option>Zednické práce / fasáda</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="q-area" class="block text-xs font-bold text-slate-700 mb-1">Odhad plochy (m²)</label>
+            <input id="q-area" type="number" min="5" placeholder="Např. 65" class="field-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm">
+          </div>
+          <div>
+            <label for="q-city" class="block text-xs font-bold text-slate-700 mb-1">Město / obec</label>
+            <input id="q-city" type="text" required placeholder="Vaše město" class="field-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm">
+            <p class="error-msg text-xs text-red-600 mt-1">Zadejte město.</p>
+          </div>
+        </div>
+        <div>
+          <label for="q-phone" class="block text-xs font-bold text-slate-700 mb-1">Váš telefon</label>
+          <input id="q-phone" type="tel" required autocomplete="tel" pattern="[\+\d\s\-]{9,18}" placeholder="+420 777 000 000" class="field-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte platné telefonní číslo.</p>
+        </div>
+        <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-extrabold py-3.5 rounded-xl text-sm transition">
+          Chci nezávaznou kalkulaci zdarma
+        </button>
+        <p id="q-ok" class="hidden text-xs text-emerald-700 font-bold text-center bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+          ✓ Poptávka odeslána! Ozveme se vám s předběžným odhadem ceny.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-500 text-xs text-center py-7 px-4">
+    © 2026 Ukázka webu pro stavební a malířské firmy • Připravil <a href="https://c0mbit.github.io" class="text-orange-400 hover:underline">Oleksandr Holovanov</a>
+  </footer>
+
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 p-3 flex gap-2">
+    <a href="tel:+420777123456" class="flex-1 bg-orange-600 text-white font-extrabold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-phone"></i> Zavolat mistra
+    </a>
+    <a href="#kalkulace" class="bg-slate-900 text-white font-bold px-4 py-3 rounded-xl text-sm flex items-center justify-center">
+      Kalkulace
+    </a>
+  </div>
+
+  <script>
+    const qf = document.getElementById('quote-form');
+    qf.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!qf.checkValidity()) { qf.reportValidity(); return; }
+      document.getElementById('q-ok').classList.remove('hidden');
+      qf.reset();
+    });
+  </script>
+</body>
+</html>

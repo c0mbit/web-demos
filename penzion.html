@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penzion &amp; Apartmány U Lesa | Rodinné ubytování v přírodě bez provizí</title>
+  <meta name="description" content="Útulný rodinný penzion, chata a apartmány s domácí snídaní, zahradou a parkováním zdarma. Rezervujte napřímo za nejlepší cenu bez provize Bookingu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+          colors: { forest: '#1B3B2B', sand: '#F7F4EE', moss: '#2E6146' }
+        }
+      }
+    }
+  </script>
+  <style>
+    details > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    .field-input:user-invalid { border-color: #dc2626; }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .error-msg { display: none; }
+  </style>
+</head>
+<body class="bg-sand text-slate-900 font-sans antialiased pb-20 md:pb-0">
+
+  <div class="bg-forest text-emerald-100 text-xs font-semibold py-1.5 px-4 text-center">
+    UKÁZKOVÝ WEB PRO PENZIONY, CHATY &amp; APARTMÁNY — Získejte přímé rezervace bez 15% provizí portálům
+  </div>
+
+  <header class="sticky top-0 z-40 bg-sand/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-xl sm:text-2xl font-bold text-forest">Penzion <span class="italic font-normal text-moss">U Lesa</span></a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+        <a href="#pokoje" class="hover:text-forest transition">Pokoje &amp; Apartmány</a>
+        <a href="#cenik" class="hover:text-forest transition">Ceník</a>
+        <a href="#vybaveni" class="hover:text-forest transition">Vybavení &amp; Okolí</a>
+        <a href="#rezervace" class="hover:text-forest transition">Rezervace</a>
+      </nav>
+      <a href="#rezervace" class="bg-forest hover:bg-moss text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition">
+        Ověřit volný termín
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-forest text-white overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80"
+         alt="Klidný rodinný penzion obklopený zelení"
+         fetchpriority="high" width="1600" height="900"
+         class="absolute inset-0 w-full h-full object-cover opacity-40">
+    <div class="absolute inset-0 bg-gradient-to-t from-forest via-forest/65 to-forest/40"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 py-20 md:py-28 text-center">
+      <span class="inline-block bg-white/15 backdrop-blur border border-white/25 text-emerald-100 text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-5">
+        Přímá rezervace = nejlepší cena • Parkování &amp; Wi-Fi zdarma
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight mb-6">
+        Odpočinek v klidu přírody, <br><span class="italic text-amber-200">kde se budete cítit jako doma.</span>
+      </h1>
+      <p class="text-emerald-50/90 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+        Prostorné rodinné apartmány a dvoulůžkové pokoje s vlastní koupelnou, domácí snídaní z lokálních farem a rozlehlou zahradou s pergolou.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3.5">
+        <a href="#rezervace" class="bg-amber-300 hover:bg-amber-200 text-forest font-extrabold px-8 py-4 rounded-full text-sm sm:text-base transition shadow-lg">
+          Rezervovat pobyt napřímo
+        </a>
+        <a href="#pokoje" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-8 py-4 rounded-full text-sm sm:text-base transition">
+          Prohlédnout pokoje
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities Strip -->
+  <div id="vybaveni" class="bg-white border-b border-stone-200 py-6">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-xs sm:text-sm font-semibold text-stone-700">
+      <div><i class="fa-solid fa-square-parking text-moss mr-1.5"></i> Parkování u objektu zdarma</div>
+      <div><i class="fa-solid fa-mug-saucer text-moss mr-1.5"></i> Domácí snídaně formou bufetu</div>
+      <div><i class="fa-solid fa-bicycle text-moss mr-1.5"></i> Úschovna kol a lyží</div>
+      <div><i class="fa-solid fa-wifi text-moss mr-1.5"></i> Rychlá Wi-Fi v celém penzionu</div>
+    </div>
+  </div>
+
+  <!-- Room Showcase -->
+  <section id="pokoje" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-moss text-xs font-bold uppercase tracking-[0.2em]">Ubytování</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Vyberte si svůj pokoj nebo apartmán</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+      <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" alt="Dvoulůžkový pokoj Standard" loading="lazy" width="900" height="600" class="w-full h-52 object-cover">
+        <div class="p-6">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="font-serif text-xl font-bold text-forest">Dvoulůžkový pokoj</h3>
+            <span class="text-sm font-extrabold text-moss">1 490 Kč / noc</span>
+          </div>
+          <p class="text-sm text-stone-600 mb-4">Ideální pro páry. Manželská postel, vlastní koupelna se sprchou, TV, lednička a výhled do zahrady.</p>
+          <a href="#rezervace" class="text-xs font-bold text-forest underline underline-offset-4 hover:text-moss">Poptat tento pokoj →</a>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Rodinný apartmán s kuchyňkou" loading="lazy" width="900" height="600" class="w-full h-52 object-cover">
+        <div class="p-6">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="font-serif text-xl font-bold text-forest">Rodinný apartmán (4 os.)</h3>
+            <span class="text-sm font-extrabold text-moss">2 390 Kč / noc</span>
+          </div>
+          <p class="text-sm text-stone-600 mb-4">Dvě oddělené ložnice, plně vybavený kuchyňský kout, balkon a prostorná koupelna. Skvělý pro rodiny s dětmi.</p>
+          <a href="#rezervace" class="text-xs font-bold text-forest underline underline-offset-4 hover:text-moss">Poptat tento apartmán →</a>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80" alt="Samostatná dřevěná chata v přírodě" loading="lazy" width="900" height="600" class="w-full h-52 object-cover">
+        <div class="p-6">
+          <div class="flex justify-between items-baseline mb-2">
+            <h3 class="font-serif text-xl font-bold text-forest">Samostatná chata (6 os.)</h3>
+            <span class="text-sm font-extrabold text-moss">3 600 Kč / noc</span>
+          </div>
+          <p class="text-sm text-stone-600 mb-4">Naprosté soukromí s krbovými kamny, venkovním grilem, terasou a možností pobytu s pejskem.</p>
+          <a href="#rezervace" class="text-xs font-bold text-forest underline underline-offset-4 hover:text-moss">Poptat celou chatu →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Pricing & FAQ -->
+  <section id="cenik" class="py-14 bg-white border-y border-stone-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="font-serif text-3xl font-bold text-forest text-center mb-8">Sezónní ceník a doplatky</h2>
+      <div class="bg-sand border border-stone-200 rounded-3xl divide-y divide-stone-200 text-sm">
+        <div class="p-5 flex justify-between"><span class="font-semibold">Domácí snídaně (dospělý / dítě do 10 let)</span><span class="font-bold text-forest">180 Kč / 110 Kč</span></div>
+        <div class="p-5 flex justify-between"><span class="font-semibold">Děti do 3 let bez nároku na lůžko</span><span class="font-bold text-moss">Zdarma</span></div>
+        <div class="p-5 flex justify-between"><span class="font-semibold">Sleva při pobytu na 4 a více nocí (přímá rezervace)</span><span class="font-bold text-moss">-10 % z celkové ceny</span></div>
+        <div class="p-5 flex justify-between"><span class="font-semibold">Check-in / Check-out</span><span class="font-bold text-forest">od 14:00 / do 10:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="rezervace" class="py-16 bg-forest text-white">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-amber-300 text-xs font-bold uppercase tracking-widest">Rezervace bez provizí</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-5">Ověřte si volný termín</h2>
+        <p class="text-emerald-100/90 text-sm mb-6">Stačí vyplnit termín nebo zavolat. Potvrzení rezervace vám pošleme e-mailem či SMS ještě tentýž den.</p>
+        <p class="text-lg font-bold text-amber-300 mb-3"><i class="fa-solid fa-phone mr-2"></i><a href="tel:+420777123456">+420 777 123 456</a></p>
+        <p class="text-sm text-emerald-100/80 mb-6"><i class="fa-solid fa-location-dot mr-2"></i>Lesní 108, Vaše lokalita (interaktivní Google Mapa)</p>
+        <details class="bg-white/10 border border-white/15 rounded-xl p-4 text-sm">
+          <summary class="font-bold"><span>Jsou u vás vítáni domácí mazlíčci?</span><i class="fa-solid fa-chevron-down chevron text-amber-300 text-xs"></i></summary>
+          <p class="text-xs text-emerald-100 mt-2">Ano, po předchozí domluvě rádi ubytujeme i vychovaného pejska (poplatek 150 Kč / noc).</p>
+        </details>
+      </div>
+
+      <form id="stay-form" class="bg-sand text-slate-900 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl" novalidate>
+        <h3 class="font-serif text-xl font-bold text-forest">Nezávazná poptávka pobytu</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="s-in" class="block text-xs font-bold text-stone-600 mb-1">Příjezd</label>
+            <input id="s-in" type="date" required class="field-input w-full bg-white border border-stone-300 rounded-xl px-3 py-2.5 text-sm">
+          </div>
+          <div>
+            <label for="s-out" class="block text-xs font-bold text-stone-600 mb-1">Odjezd</label>
+            <input id="s-out" type="date" required class="field-input w-full bg-white border border-stone-300 rounded-xl px-3 py-2.5 text-sm">
+          </div>
+        </div>
+        <div>
+          <label for="s-room" class="block text-xs font-bold text-stone-600 mb-1">Typ ubytování</label>
+          <select id="s-room" class="w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+            <option>Dvoulůžkový pokoj (1 490 Kč / noc)</option>
+            <option>Rodinný apartmán (2 390 Kč / noc)</option>
+            <option>Samostatná chata (3 600 Kč / noc)</option>
+          </select>
+        </div>
+        <div>
+          <label for="s-phone" class="block text-xs font-bold text-stone-600 mb-1">Telefon nebo e-mail</label>
+          <input id="s-phone" type="text" required placeholder="+420 777 000 000 nebo email@seznam.cz" class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte kontakt pro potvrzení termínu.</p>
+        </div>
+        <button type="submit" class="w-full bg-forest hover:bg-moss text-white font-bold py-3.5 rounded-full text-sm transition">
+          Odeslat poptávku termínu
+        </button>
+        <p id="s-ok" class="hidden text-xs text-emerald-800 font-bold text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          ✓ Děkujeme! Ověříme dostupnost a brzy se vám ozveme.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-stone-950 text-stone-500 text-xs text-center py-7 px-4">
+    © 2026 Ukázka webu pro penziony, chaty a apartmány • Připravil <a href="https://c0mbit.github.io" class="text-amber-300 hover:underline">Oleksandr Holovanov</a>
+  </footer>
+
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-sand border-t border-stone-200 p-3 flex gap-2">
+    <a href="tel:+420777123456" class="flex-1 bg-forest text-white font-bold py-3 rounded-full text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-phone"></i> Zavolat recepci
+    </a>
+    <a href="#rezervace" class="bg-amber-300 text-forest font-extrabold px-5 py-3 rounded-full text-sm flex items-center justify-center">
+      Termín
+    </a>
+  </div>
+
+  <script>
+    const sf = document.getElementById('stay-form');
+    sf.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!sf.checkValidity()) { sf.reportValidity(); return; }
+      document.getElementById('s-ok').classList.remove('hidden');
+      sf.reset();
+    });
+  </script>
+</body>
+</html>

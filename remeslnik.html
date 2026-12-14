@@ -1,100 +1,315 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Havarijní Instalatér & Topenář | Rychlý zásah do 60 minut</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalatér, Topenář &amp; Elektrikář | Havarijní servis 24/7</title>
+  <meta name="description" content="Rychlý instalatér, topenář a elektrikář. Havarijní výjezdy do 60 minut, montáže rozvodů, kotlů a elektroinstalace s férovým ceníkem.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <style>
+    details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+    details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content { transition: block-size 0.28s ease, content-visibility 0.28s ease; transition-behavior: allow-discrete; }
+    }
+    .field-input:user-invalid { border-color: #dc2626; background-color: #fef2f2; }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .field-input:user-valid { border-color: #16a34a; }
+    .error-msg { display: none; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-20 md:pb-0">
 
-    <!-- Emergency Notification Bar -->
-    <div class="bg-red-600 text-white text-xs font-semibold py-2 px-4 text-center tracking-wide">
-        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Havarijní služba voda, odpady, topení – výjezd do 60 minut v Plzni a Praze
+  <!-- Emergency Top Bar -->
+  <div class="bg-red-600 text-white text-xs sm:text-sm font-bold py-2 px-4 text-center flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+    <span><i class="fa-solid fa-bolt-lightning mr-1"></i> HAVARIJNÍ POHOTOVOST 24/7 — Výjezd do 60 minut</span>
+    <a href="tel:+420777123456" class="underline underline-offset-2 hover:text-red-100">Volat ihned: +420 777 123 456</a>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-sm">
+          <i class="fa-solid fa-faucet-drip"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold text-slate-900">ŘEMESLO <span class="text-sky-600">SERVIS</span></span>
+          <span class="block text-[11px] text-slate-500 font-medium">Voda • Topení • Elektro • Plyn</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600" aria-label="Hlavní navigace">
+        <a href="#sluzby" class="hover:text-sky-600 transition">Služby</a>
+        <a href="#cenik" class="hover:text-sky-600 transition">Ceník</a>
+        <a href="#recenze" class="hover:text-sky-600 transition">Reference</a>
+        <a href="#faq" class="hover:text-sky-600 transition">Dotazy</a>
+        <a href="#kontakt" class="hover:text-sky-600 transition">Kontakt</a>
+      </nav>
+
+      <a href="tel:+420777123456" class="inline-flex items-center gap-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-sm">
+        <i class="fa-solid fa-phone"></i>
+        <span>Zavolat technika</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-slate-900 text-white overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1600&q=80"
+         alt="Technik provádějící odborný servis rozvodů"
+         fetchpriority="high" width="1600" height="900"
+         class="absolute inset-0 w-full h-full object-cover opacity-25">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-slate-900/60"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold px-3.5 py-1.5 rounded-full mb-5">
+          <i class="fa-solid fa-shield-check"></i> CERTIFIKOVANÝ ŘEMESLNÍK • POJIŠTĚNÍ ODPOVĚDNOSTI
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] mb-5">
+          Prasklá voda, netopící kotel nebo vypadlý jistič? <span class="text-sky-400">Jsme u vás do hodiny.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 max-w-xl mb-8 leading-relaxed">
+          Spolehlivé instalatérské, topenářské a elektrikářské práce pro byty, rodinné domy i firmy. Přijedeme včas, uklidíme po sobě a cenu znáte vždy předem.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="tel:+420777123456" class="inline-flex items-center justify-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-extrabold px-7 py-4 rounded-xl text-base transition shadow-lg shadow-red-600/30">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Havarijní linka: +420 777 123 456</span>
+          </a>
+          <a href="#cenik" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-4 rounded-xl text-base transition">
+            <span>Ceník prací</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Trust Stats Panel -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <i class="fa-solid fa-stopwatch text-sky-400 text-2xl mb-3"></i>
+          <p class="text-2xl font-extrabold">do 60 min</p>
+          <p class="text-xs text-slate-300 mt-1">Příjezd při havárii v regionu</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <i class="fa-solid fa-file-invoice-dollar text-sky-400 text-2xl mb-3"></i>
+          <p class="text-2xl font-extrabold">0 Kč</p>
+          <p class="text-xs text-slate-300 mt-1">Skryté poplatky — férová dohoda</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <i class="fa-solid fa-award text-sky-400 text-2xl mb-3"></i>
+          <p class="text-2xl font-extrabold">12+ let</p>
+          <p class="text-xs text-slate-300 mt-1">Zkušeností a certifikace</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <i class="fa-solid fa-star text-amber-400 text-2xl mb-3"></i>
+          <p class="text-2xl font-extrabold">4.9 / 5</p>
+          <p class="text-xs text-slate-300 mt-1">Spokojených domácností</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="sluzby" class="py-16 md:py-24 max-w-6xl mx-auto px-4">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-sky-600 text-xs font-bold uppercase tracking-widest">Kompletní technický servis</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">Řešíme drobné opravy i velké rekonstrukce</h2>
     </div>
 
-    <!-- Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-faucet-drip text-blue-600 text-2xl"></i>
-                <span class="text-xl font-bold tracking-tight text-slate-900">Instalatér<span class="text-blue-600">Servis</span></span>
-            </div>
-            <a href="tel:+420777000000" class="inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-bold text-sm transition shadow-sm animate-pulse">
-                <i class="fa-solid fa-phone"></i>
-                <span>Zavolat havarijní linku</span>
-            </a>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=900&q=80"
+             alt="Instalatérské práce a montáž sanitární techniky"
+             loading="lazy" width="900" height="563" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <span class="text-xs font-bold text-sky-600 uppercase">Voda &amp; Odpady</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Instalatérské práce</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Výměny vodovodních baterií, WC, bojlerů a umyvadel, strojní čištění ucpaných odpadů, opravy prasklých stoupaček a rozvody vody.</p>
         </div>
-    </header>
+      </article>
 
-    <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white py-16 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <span class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
-                Poctivé řemeslo bez skrytých poplatků
-            </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-                Prasklé potrubí, ucpaný odpad <br class="hidden sm:inline">nebo nová koupelna?
-            </h1>
-            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-8">
-                Rychlý, spolehlivý instalatér a topenář. Opravy havárií, montáže sanity, čištění kanalizace a kompletní rozvody vody a topení.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="tel:+420777000000" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition text-base">
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <span>Zavolat ihned: +420 777 ...</span>
-                </a>
-            </div>
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80"
+             alt="Topenářské práce a instalace kotlů"
+             loading="lazy" width="900" height="563" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <span class="text-xs font-bold text-sky-600 uppercase">Topení &amp; Kotle</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Topenářský servis</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Montáž a výměna radiátorů, termostatických ventilů, podlahového vytápění, odvzdušnění soustav a zapojení elektrokotlů i tepelných čerpadel.</p>
         </div>
-    </section>
+      </article>
 
-    <!-- Services Grid -->
-    <section class="py-16 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-slate-900 mb-2">Instalatérské a topenářské služby</h2>
-            <p class="text-slate-600">Profesionální nářadí, rychlý příjezd a záruka na odvedenou práci.</p>
+      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80"
+             alt="Elektroinstalace a opravy domácích rozvodů"
+             loading="lazy" width="900" height="563" class="w-full h-48 object-cover">
+        <div class="p-6">
+          <span class="text-xs font-bold text-sky-600 uppercase">Elektro &amp; Revize</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Elektrikářské práce</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Zapojení varných desek a sporáků s razítkem, opravy zásuvek a jističů, rekonstrukce rozvaděčů, LED osvětlení a vyhledávání poruch.</p>
         </div>
+      </article>
+    </div>
+  </section>
 
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4 text-lg">
-                    <i class="fa-solid fa-toilet"></i>
-                </div>
-                <h3 class="font-bold text-lg mb-2">Čištění odpadů a kanalizace</h3>
-                <p class="text-slate-600 text-sm">Strojní a tlakové čištění ucpaných dřezů, záchodů, van a ležatých svodů.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4 text-lg">
-                    <i class="fa-solid fa-wrench"></i>
-                </div>
-                <h3 class="font-bold text-lg mb-2">Montáže vodoinstalace & sanity</h3>
-                <p class="text-slate-600 text-sm">Výměna vodovodních baterií, bojlerů, ventilů, splachovačů Geberit a van.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4 text-lg">
-                    <i class="fa-solid fa-fire-burner"></i>
-                </div>
-                <h3 class="font-bold text-lg mb-2">Topenářské práce</h3>
-                <p class="text-slate-600 text-sm">Opravy a montáže radiátorů, termostatických ventilů a podlahového topení.</p>
-            </div>
+  <!-- Pricing -->
+  <section id="cenik" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-sky-600 text-xs font-bold uppercase tracking-widest">Jasné podmínky</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Orientační ceník výjezdů a prací</h2>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl divide-y divide-slate-200 overflow-hidden">
+        <div class="p-5 flex justify-between items-center gap-4">
+          <div><p class="font-bold text-slate-900">Hodinová sazba řemeslníka (Po–Pá 7:00–17:00)</p><p class="text-xs text-slate-500">Účtujeme férově po započaté půlhodině</p></div>
+          <span class="font-extrabold text-sky-700 whitespace-nowrap">650 Kč / hod</span>
         </div>
-    </section>
+        <div class="p-5 flex justify-between items-center gap-4">
+          <div><p class="font-bold text-slate-900">Výjezd technika v rámci města</p><p class="text-xs text-slate-500">Mimo město 14 Kč / km</p></div>
+          <span class="font-extrabold text-sky-700 whitespace-nowrap">350 Kč</span>
+        </div>
+        <div class="p-5 flex justify-between items-center gap-4">
+          <div><p class="font-bold text-slate-900">Výměna vodovodní baterie / sifonu / WC ventilu</p><p class="text-xs text-slate-500">Včetně těsnění a zkoušky těsnosti</p></div>
+          <span class="font-extrabold text-sky-700 whitespace-nowrap">od 790 Kč</span>
+        </div>
+        <div class="p-5 flex justify-between items-center gap-4">
+          <div><p class="font-bold text-slate-900">Strojní čištění ucpaného odpadu</p><p class="text-xs text-slate-500">Dřez, vana, sprcha nebo hlavní stoupačka</p></div>
+          <span class="font-extrabold text-sky-700 whitespace-nowrap">od 1 100 Kč</span>
+        </div>
+        <div class="p-5 flex justify-between items-center gap-4 bg-red-50/70">
+          <div><p class="font-bold text-red-900">Havarijní výjezd (večer, víkend, svátek)</p><p class="text-xs text-red-700">Prioritní zásah do 60 minut</p></div>
+          <span class="font-extrabold text-red-600 whitespace-nowrap">od 1 200 Kč</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Contact & Direct Call CTA -->
-    <section class="bg-slate-900 text-white py-12 px-4 text-center">
-        <h2 class="text-2xl font-bold mb-4">Potřebujete rychlou pomoc nebo nezávaznou kalkulaci?</h2>
-        <p class="text-slate-400 mb-6 max-w-lg mx-auto text-sm">Jsme vám k dispozici každý den. Zavolejte nám přímo, domluvíme termín a orientační cenu.</p>
-        <a href="tel:+420777000000" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl transition">
-            <i class="fa-solid fa-phone"></i>
-            <span>+420 777 000 000 (Zavolat)</span>
+  <!-- Reviews + FAQ -->
+  <section id="recenze" class="py-16 max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-6 space-y-4">
+      <span class="text-sky-600 text-xs font-bold uppercase tracking-widest">Zkušenosti klientů</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Spokojení zákazníci z okolí</h2>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+        <p class="text-sm text-slate-700">„V sobotu ráno nám praskl přívod k bojleru. Pán přijel za 45 minut, vyměnil ventil a zachránil podlahu. Skvělé jednání!“</p>
+        <p class="text-xs font-bold text-slate-500 mt-3">— Martin D., rodinný dům</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+        <p class="text-sm text-slate-700">„Připojení indukční desky s revizním razítkem i výměna starých zásuvek v kuchyni. Precizní práce a po sobě vše zametl.“</p>
+        <p class="text-xs font-bold text-slate-500 mt-3">— Lenka S., rekonstrukce bytu</p>
+      </div>
+    </div>
+
+    <div id="faq" class="lg:col-span-6" aria-labelledby="faq-heading">
+      <span class="text-sky-600 text-xs font-bold uppercase tracking-widest">FAQ</span>
+      <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Časté dotazy</h2>
+      <div class="space-y-3">
+        <details class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <summary class="font-bold text-slate-900 text-sm justify-between">
+            <span>Máte potřebný materiál rovnou v autě?</span>
+            <i class="fa-solid fa-chevron-down chevron text-sky-600 text-xs"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2.5">Ano, servisní dodávka je vybavena běžnými ventily, hadičkami, sifony, jističi i těsněním, takže 90 % oprav vyřešíme na první návštěvu.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <summary class="font-bold text-slate-900 text-sm justify-between">
+            <span>Vystavujete fakturu pro pojišťovnu?</span>
+            <i class="fa-solid fa-chevron-down chevron text-sky-600 text-xs"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2.5">Samozřejmě. Při havárii vody či elektro vystavíme řádný daňový doklad včetně popisu závady pro vaši pojišťovnu.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <summary class="font-bold text-slate-900 text-sm justify-between">
+            <span>Děláte i drobné opravy (např. kapající kohoutek)?</span>
+            <i class="fa-solid fa-chevron-down chevron text-sky-600 text-xs"></i>
+          </summary>
+          <p class="text-sm text-slate-600 mt-2.5">Ano, rádi pomůžeme i s menší opravou v bytě nebo domě — nemusíte se ostýchat zavolat.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form & Service Area -->
+  <section id="kontakt" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-sky-400 text-xs font-bold uppercase tracking-widest">Objednat výjezd</span>
+        <h2 class="text-3xl font-extrabold mt-2 mb-4">Potřebujete poradit nebo poslat technika?</h2>
+        <p class="text-slate-300 text-sm mb-6">V případě akutní havárie volejte rovnou. Pro plánované montáže a nacenění zanechte číslo a ozveme se zpět.</p>
+        <a href="tel:+420777123456" class="inline-flex items-center gap-3 bg-sky-600 hover:bg-sky-500 text-white font-extrabold px-6 py-4 rounded-xl text-lg mb-6 transition">
+          <i class="fa-solid fa-phone"></i> +420 777 123 456
         </a>
-    </section>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <p class="text-sm font-bold text-white mb-1"><i class="fa-solid fa-map-pin text-sky-400 mr-2"></i>Působnost a mapa dojezdu</p>
+          <p class="text-xs text-slate-300">Celé město a přilehlé obce do 35 km. Interaktivní Google Mapa s vaší oblastí bude vložena přímo zde.</p>
+        </div>
+      </div>
 
-    <footer class="bg-slate-950 text-slate-500 text-xs py-4 text-center">
-        &copy; 2026 InstalatérServis. Rychlý web pro řemeslníky.
-    </footer>
+      <form id="callback-form" class="bg-white text-slate-900 rounded-2xl p-6 space-y-4 shadow-xl" novalidate>
+        <h3 class="text-lg font-extrabold">Nezávazná poptávka</h3>
+        <div>
+          <label for="c-name" class="block text-xs font-bold text-slate-700 mb-1">Vaše jméno</label>
+          <input id="c-name" type="text" required autocomplete="name" placeholder="Jan Novák"
+                 class="field-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-600">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte prosím své jméno.</p>
+        </div>
+        <div>
+          <label for="c-phone" class="block text-xs font-bold text-slate-700 mb-1">Telefon</label>
+          <input id="c-phone" type="tel" required autocomplete="tel" pattern="[\+\d\s\-]{9,18}" placeholder="+420 777 000 000"
+                 class="field-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-600">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte platné telefonní číslo.</p>
+        </div>
+        <div>
+          <label for="c-msg" class="block text-xs font-bold text-slate-700 mb-1">Stručný popis problému</label>
+          <textarea id="c-msg" rows="3" required placeholder="Např. výměna kuchyňské baterie nebo zapojení bojleru..."
+                    class="field-input w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-600"></textarea>
+          <p class="error-msg text-xs text-red-600 mt-1">Popište prosím krátce, s čím potřebujete pomoci.</p>
+        </div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3.5 rounded-xl text-sm transition">
+          Odeslat poptávku
+        </button>
+        <p id="cb-ok" class="hidden text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-center">
+          ✓ Děkujeme! Zavoláme vám zpět co nejdříve.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-400 text-xs text-center py-7 px-4">
+    © 2026 Ukázková webová prezentace pro řemeslníky • Vytvořil <a href="https://c0mbit.github.io" class="text-sky-400 hover:underline font-semibold">Oleksandr Holovanov</a>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 p-3 flex gap-2 shadow-lg">
+    <a href="tel:+420777123456" class="flex-1 bg-red-600 text-white font-extrabold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-phone"></i> Volat 24/7
+    </a>
+    <a href="#kontakt" class="bg-slate-900 text-white font-bold px-4 py-3 rounded-xl text-sm flex items-center justify-center">
+      Poptávka
+    </a>
+  </div>
+
+  <script>
+    const f = document.getElementById('callback-form');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      document.getElementById('cb-ok').classList.remove('hidden');
+      f.reset();
+    });
+  </script>
 </body>
 </html>

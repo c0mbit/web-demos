@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truhlářství &amp; Zámečnictví na míru | Kuchyně, vestavěné skříně, masiv &amp; kov</title>
+  <meta name="description" content="Zakázkové truhlářství, výroba kuchyní, vestavěných skříní, schodišť a zámečnické výroby z masivu a oceli. Zaměření a 3D návrh zdarma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+          colors: { walnut: '#2B2118', oak: '#9A6B3F', linen: '#F6F3EE' }
+        }
+      }
+    }
+  </script>
+  <style>
+    details > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    .field-input:user-invalid { border-color: #dc2626; }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .error-msg { display: none; }
+  </style>
+</head>
+<body class="bg-linen text-walnut font-sans antialiased pb-20 md:pb-0">
+
+  <div class="bg-walnut text-amber-200 text-xs font-semibold py-1.5 px-4 text-center">
+    UKÁZKOVÝ WEB PRO TRUHLÁŘSTVÍ, NÁBYTEK NA MÍRU &amp; ZÁMEČNICTVÍ — Na míru do 48 hodin
+  </div>
+
+  <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-xl sm:text-2xl font-bold tracking-tight">Dílna <span class="text-oak">Dub &amp; Kov</span></a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+        <a href="#portfolio" class="hover:text-oak transition">Realizace</a>
+        <a href="#postup" class="hover:text-oak transition">Jak pracujeme</a>
+        <a href="#faq" class="hover:text-oak transition">Dotazy</a>
+        <a href="#poptavka" class="hover:text-oak transition">Poptávka</a>
+      </nav>
+      <a href="tel:+420777123456" class="bg-walnut hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
+        <i class="fa-solid fa-phone text-oak mr-1.5"></i> +420 777 123 456
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-walnut text-white overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=80"
+         alt="Poctivá truhlářská dílna při opracování masivního dřeva"
+         fetchpriority="high" width="1600" height="900"
+         class="absolute inset-0 w-full h-full object-cover opacity-35">
+    <div class="absolute inset-0 bg-gradient-to-r from-walnut via-walnut/85 to-walnut/45"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8">
+        <span class="inline-block bg-oak/25 border border-oak/50 text-amber-200 text-xs font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-5">
+          Česká zakázková výroba • Masiv, lamino i kov
+        </span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-[1.08] mb-6">
+          Nábytek a zakázková výroba, <span class="text-amber-300">která vydrží generace.</span>
+        </h1>
+        <p class="text-stone-300 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
+          Vyrábíme kuchyně na míru, vestavěné skříně, masivní stoly, dřevěná schodiště i zámečnické konstrukce (brány, zábradlí, pergoly). Vše přesně na milimetr.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="#poptavka" class="bg-oak hover:bg-amber-700 text-white font-bold px-8 py-4 rounded-xl text-center transition shadow-lg">
+            Domluvit zaměření zdarma
+          </a>
+          <a href="#portfolio" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-7 py-4 rounded-xl text-center transition">
+            Prohlédnout ukázky práce
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craftsmanship Portfolio -->
+  <section id="portfolio" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <span class="text-oak text-xs font-bold uppercase tracking-[0.2em]">Portfolio výroby</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Na co se specializujeme</h2>
+      </div>
+      <p class="text-stone-600 text-sm max-w-md">Každý kus vzniká v naší dílně s použitím kování Blum/Hettich a pečlivě sušeného dřeva.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7">
+      <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm group">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Moderní kuchyňská linka vyrobená na míru" loading="lazy" width="900" height="675" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-serif text-xl font-bold mb-2">Kuchyně na míru</h3>
+          <p class="text-sm text-stone-600">Kompletní realizace od zaměření přes návrh až po montáž spotřebičů a pracovní desky.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm group">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=80" alt="Zakázkový masivní nábytek a stoly" loading="lazy" width="900" height="675" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-serif text-xl font-bold mb-2">Vestavěné skříně &amp; Masiv</h3>
+          <p class="text-sm text-stone-600">Skříně až do stropu, šatny, dubové jídelní stoly, postele a renovace oken či dveří.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm group">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?auto=format&fit=crop&w=900&q=80" alt="Zámečnická výroba a kombinace dřeva s kovem" loading="lazy" width="900" height="675" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <div class="p-6">
+          <h3 class="font-serif text-xl font-bold mb-2">Zámečnictví &amp; Kovovýroba</h3>
+          <p class="text-sm text-stone-600">Ocelová schodiště, zábradlí, pojezdové brány, industriální podnože stolů i zakázkové pergoly.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Process Steps -->
+  <section id="postup" class="py-14 bg-white border-y border-stone-200">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="font-serif text-3xl font-bold text-center mb-10">Jak probíhá spolupráce</h2>
+      <div class="grid sm:grid-cols-4 gap-6 text-center">
+        <div class="p-4"><div class="w-10 h-10 rounded-full bg-walnut text-amber-300 font-bold flex items-center justify-center mx-auto mb-3">1</div><p class="font-bold text-sm mb-1">Konzultace &amp; zaměření</p><p class="text-xs text-stone-500">Přijedeme, zaměříme prostor a ukážeme vzorníky dekorů.</p></div>
+        <div class="p-4"><div class="w-10 h-10 rounded-full bg-walnut text-amber-300 font-bold flex items-center justify-center mx-auto mb-3">2</div><p class="font-bold text-sm mb-1">Návrh &amp; pevná cena</p><p class="text-xs text-stone-500">Schválíte si detailní rozpočet i termín dodání.</p></div>
+        <div class="p-4"><div class="w-10 h-10 rounded-full bg-walnut text-amber-300 font-bold flex items-center justify-center mx-auto mb-3">3</div><p class="font-bold text-sm mb-1">Precizní výroba</p><p class="text-xs text-stone-500">Poctivé zpracování v naší dílně z kvalitních materiálů.</p></div>
+        <div class="p-4"><div class="w-10 h-10 rounded-full bg-walnut text-amber-300 font-bold flex items-center justify-center mx-auto mb-3">4</div><p class="font-bold text-sm mb-1">Dovoz &amp; čistá montáž</p><p class="text-xs text-stone-500">Vše odborně usadíme, seřídíme a po sobě uklidíme.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form & FAQ -->
+  <section id="poptavka" class="py-16 bg-walnut text-white">
+    <div id="faq" class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-amber-300 text-xs font-bold uppercase tracking-widest">Nezávazná konzultace</span>
+        <h2 class="font-serif text-3xl font-bold mt-2 mb-4">Máte představu o novém nábytku?</h2>
+        <p class="text-stone-300 text-sm mb-6">Zavolejte nám nebo pošlete stručný popis. Rádi poradíme s materiálem i praktickým řešením.</p>
+        <p class="text-lg font-bold text-amber-300 mb-6"><i class="fa-solid fa-phone mr-2"></i><a href="tel:+420777123456">+420 777 123 456</a></p>
+        <div class="space-y-3">
+          <details class="bg-white/5 border border-white/10 rounded-xl p-4 text-sm">
+            <summary class="font-bold"><span>Jaká je běžná dodací lhůta?</span><i class="fa-solid fa-chevron-down chevron text-amber-300 text-xs"></i></summary>
+            <p class="text-xs text-stone-300 mt-2">Menší zakázky a vestavěné skříně dodáváme za 3–5 týdnů, kompletní kuchyně obvykle za 5–7 týdnů.</p>
+          </details>
+          <details class="bg-white/5 border border-white/10 rounded-xl p-4 text-sm">
+            <summary class="font-bold"><span>Děláte i opravy nebo renovace stávajícího nábytku?</span><i class="fa-solid fa-chevron-down chevron text-amber-300 text-xs"></i></summary>
+            <p class="text-xs text-stone-300 mt-2">Ano, měníme pracovní desky, dvířka, kování i renovujeme masivní schodiště a dveře.</p>
+          </details>
+        </div>
+      </div>
+
+      <form id="craft-form" class="bg-linen text-walnut rounded-2xl p-6 space-y-4 shadow-2xl" novalidate>
+        <h3 class="font-serif text-xl font-bold">Poptávka výroby na míru</h3>
+        <div>
+          <label for="w-name" class="block text-xs font-bold text-stone-600 mb-1">Vaše jméno</label>
+          <input id="w-name" type="text" required autocomplete="name" placeholder="Petr Svoboda" class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte prosím jméno.</p>
+        </div>
+        <div>
+          <label for="w-phone" class="block text-xs font-bold text-stone-600 mb-1">Telefon</label>
+          <input id="w-phone" type="tel" required autocomplete="tel" pattern="[\+\d\s\-]{9,18}" placeholder="+420 777 000 000" class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte platné telefonní číslo.</p>
+        </div>
+        <div>
+          <label for="w-desc" class="block text-xs font-bold text-stone-600 mb-1">O co máte zájem?</label>
+          <textarea id="w-desc" rows="3" required placeholder="Např. vestavěná skříň do chodby 240×260 cm, dubový stůl, nebo kovové zábradlí..." class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm"></textarea>
+          <p class="error-msg text-xs text-red-600 mt-1">Popište prosím krátce svou představu.</p>
+        </div>
+        <button type="submit" class="w-full bg-oak hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl text-sm transition">
+          Odeslat nezávaznou poptávku
+        </button>
+        <p id="w-ok" class="hidden text-xs text-emerald-800 font-bold text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          ✓ Děkujeme! Ozveme se vám a domluvíme nezávazné zaměření.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-stone-950 text-stone-500 text-xs text-center py-7 px-4">
+    © 2026 Ukázka webu pro truhlářství a zámečnictví • Připravil <a href="https://c0mbit.github.io" class="text-amber-300 hover:underline">Oleksandr Holovanov</a>
+  </footer>
+
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-linen border-t border-stone-200 p-3 flex gap-2">
+    <a href="tel:+420777123456" class="flex-1 bg-walnut text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-phone text-oak"></i> Zavolat do dílny
+    </a>
+    <a href="#poptavka" class="bg-oak text-white font-bold px-4 py-3 rounded-xl text-sm flex items-center justify-center">
+      Poptávka
+    </a>
+  </div>
+
+  <script>
+    const cf = document.getElementById('craft-form');
+    cf.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!cf.checkValidity()) { cf.reportValidity(); return; }
+      document.getElementById('w-ok').classList.remove('hidden');
+      cf.reset();
+    });
+  </script>
+</body>
+</html>

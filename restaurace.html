@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistro &amp; Restaurace U Radnice | Poctivá kuchyně, polední menu &amp; výběrová káva</title>
+  <meta name="description" content="Rodinná restaurace, bistro a kavárna v centru města. Denní polední menu z čerstvých surovin, čepované pivo a rezervace stolů online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+          colors: { cream: '#FBF8F3', roast: '#1D1613', terra: '#C2542D' }
+        }
+      }
+    }
+  </script>
+  <style>
+    details > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    .field-input:user-invalid { border-color: #dc2626; }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .error-msg { display: none; }
+  </style>
+</head>
+<body class="bg-cream text-roast font-sans antialiased pb-20 md:pb-0">
+
+  <div class="bg-terra text-white text-xs font-semibold py-1.5 px-4 text-center">
+    UKÁZKOVÝ WEB PRO RESTAURACE, BISTRA, KAVÁRNY &amp; PIVNICE — Připraveno na míru do 48 hodin
+  </div>
+
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-xl sm:text-2xl font-bold tracking-tight">U Radnice <span class="text-terra italic font-normal text-lg">Bistro</span></a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+        <a href="#poledni" class="hover:text-terra transition">Polední menu</a>
+        <a href="#jidelni-listek" class="hover:text-terra transition">Stálý lístek</a>
+        <a href="#oteviraci-doba" class="hover:text-terra transition">Otevírací doba</a>
+        <a href="#rezervace" class="hover:text-terra transition">Rezervace</a>
+      </nav>
+      <a href="tel:+420777123456" class="bg-roast hover:bg-stone-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full transition">
+        <i class="fa-solid fa-utensils text-terra mr-1.5"></i> Rezervovat stůl
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative bg-roast text-white overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80"
+         alt="Útulný interiér restaurace s večerním osvětlením"
+         fetchpriority="high" width="1600" height="900"
+         class="absolute inset-0 w-full h-full object-cover opacity-40">
+    <div class="absolute inset-0 bg-gradient-to-t from-roast via-roast/70 to-roast/40"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 py-20 md:py-28 text-center">
+      <span class="inline-block bg-terra/90 text-white text-xs font-bold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full mb-5">
+        Poctivá kuchyně • Výběrová káva • Čepované pivo
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight mb-6">
+        Místo, kde jídlo chutná <br><span class="italic text-amber-300">jako od šéfkuchaře.</span>
+      </h1>
+      <p class="text-stone-200 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+        Každý den pro vás vaříme z lokálních surovin. Stavte se na rychlé polední menu, odpolední espresso s domácím koláčem nebo večerní posezení s přáteli.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3.5">
+        <a href="#jidelni-listek" class="bg-terra hover:bg-orange-700 text-white font-bold px-8 py-4 rounded-full text-sm sm:text-base transition shadow-lg">
+          Prohlédnout jídelní lístek
+        </a>
+        <a href="#rezervace" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white font-semibold px-8 py-4 rounded-full text-sm sm:text-base transition">
+          Rezervovat stůl online
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Menu Highlight -->
+  <section id="poledni" class="max-w-5xl mx-auto px-4 -mt-10 relative z-10">
+    <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-5 border-b border-stone-200">
+        <div>
+          <span class="text-terra text-xs font-bold uppercase tracking-widest">Podáváme Po–Pá 11:00 – 14:30</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Dnešní polední menu</h2>
+        </div>
+        <span class="text-xs bg-amber-100 text-amber-900 font-bold px-3.5 py-1.5 rounded-full self-start">Polévka k menu za 39 Kč</span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <div class="bg-cream rounded-2xl p-4 border border-stone-200/70">
+          <p class="text-xs font-bold text-terra uppercase mb-1">Polévka dne</p>
+          <p class="font-bold text-base mb-1">Silný hovězí vývar s játrovými knedlíčky</p>
+          <p class="text-stone-500 text-xs">Domácí nudle, kořenová zelenina, pažitka</p>
+          <p class="font-bold text-roast mt-3">59 Kč</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-4 border border-stone-200/70">
+          <p class="text-xs font-bold text-terra uppercase mb-1">Menu 1 — Klasika</p>
+          <p class="font-bold text-base mb-1">Svíčková na smetaně s karlovarským knedlíkem</p>
+          <p class="text-stone-500 text-xs">Brusinkový terč, šlehačka, hovězí loupaná plec</p>
+          <p class="font-bold text-roast mt-3">179 Kč</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-4 border border-stone-200/70">
+          <p class="text-xs font-bold text-terra uppercase mb-1">Menu 2 — Lehká kuchyně</p>
+          <p class="font-bold text-base mb-1">Grilovaný losos s bylinkovým bulgurem</p>
+          <p class="text-stone-500 text-xs">Pečená cherry rajčata, citronový dip</p>
+          <p class="font-bold text-roast mt-3">195 Kč</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Gallery -->
+  <section class="py-16 max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl overflow-hidden aspect-[4/3] shadow-md">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Grilovaná specialita šéfkuchaře" loading="lazy" width="900" height="675" class="w-full h-full object-cover">
+      </div>
+      <div class="rounded-2xl overflow-hidden aspect-[4/3] shadow-md">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Čerstvě připravená výběrová káva" loading="lazy" width="900" height="675" class="w-full h-full object-cover">
+      </div>
+      <div class="rounded-2xl overflow-hidden aspect-[4/3] shadow-md">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="Večerní atmosféra bistra a baru" loading="lazy" width="900" height="675" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu -->
+  <section id="jidelni-listek" class="py-14 bg-white border-y border-stone-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-9">
+        <span class="text-terra text-xs font-bold uppercase tracking-widest">Stálá nabídka</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Jídelní a nápojový lístek</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <button type="button" data-menu="hlavni" class="rmenu-btn bg-roast text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full">Hlavní jídla</button>
+        <button type="button" data-menu="kava" class="rmenu-btn bg-cream border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full">Káva &amp; Dezerty</button>
+        <button type="button" data-menu="napoje" class="rmenu-btn bg-cream border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full">Pivo &amp; Limonády</button>
+      </div>
+
+      <div id="rm-hlavni" class="rmenu-panel divide-y divide-stone-200 border border-stone-200 rounded-3xl bg-cream">
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Hovězí burger v máslové briošce</p><p class="text-xs text-stone-500">180 g vyzrálého hovězího, čedar, slanina, domácí hranolky</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">269 Kč</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Konfitované kachní stehno</p><p class="text-xs text-stone-500">Červené zelí na víně, bramborové šišky</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">285 Kč</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Smažený sýr z lokální mlékárny</p><p class="text-xs text-stone-500">Vařené brambory s máslem, domácí tatarka</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">199 Kč</span></div>
+      </div>
+
+      <div id="rm-kava" class="rmenu-panel hidden divide-y divide-stone-200 border border-stone-200 rounded-3xl bg-cream">
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Espresso / Lungo (100% Arabica)</p><p class="text-xs text-stone-500">Čerstvě pražená směs z české pražírny</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">59 Kč</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Cappuccino / Flat White</p><p class="text-xs text-stone-500">Možnost ovesného či bezlaktózového mléka</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">75 Kč</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Domácí jablečný závin s vanilkovou zmrzlinou</p><p class="text-xs text-stone-500">Pečený každé ráno, ořechy, skořice</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">115 Kč</span></div>
+      </div>
+
+      <div id="rm-napoje" class="rmenu-panel hidden divide-y divide-stone-200 border border-stone-200 rounded-3xl bg-cream">
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Pilsner Urquell 0,5 l (čepovaný na hladinku)</p><p class="text-xs text-stone-500">Pečlivě ošetřené pivní potrubí každý týden</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">65 Kč</span></div>
+        <div class="p-5 flex justify-between gap-4"><div><p class="font-bold">Domácí malinová / bezinková limonáda 0,5 l</p><p class="text-xs text-stone-500">Vlastní sirup, čerstvá máta, led</p></div><span class="font-serif font-bold text-terra whitespace-nowrap">79 Kč</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Reservation -->
+  <section id="oteviraci-doba" class="py-16 bg-roast text-white">
+    <div id="rezervace" class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-terra text-xs font-bold uppercase tracking-widest">Kdy máme otevřeno</span>
+        <h2 class="font-serif text-3xl font-bold mt-2 mb-6">Navštivte nás v centru města</h2>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-2.5 text-sm mb-6">
+          <div class="flex justify-between"><span class="text-stone-300">Pondělí – Čtvrtek</span><span class="font-bold">10:30 – 22:00</span></div>
+          <div class="flex justify-between"><span class="text-stone-300">Pátek – Sobota</span><span class="font-bold">10:30 – 23:30</span></div>
+          <div class="flex justify-between"><span class="text-stone-300">Neděle</span><span class="font-bold">11:00 – 21:00</span></div>
+        </div>
+        <p class="text-sm text-stone-300 mb-2"><i class="fa-solid fa-location-dot text-terra mr-2"></i>Hlavní třída 28, Vaše město (zahrádka ve vnitrobloku)</p>
+        <p class="text-sm text-stone-300"><i class="fa-solid fa-phone text-terra mr-2"></i><a href="tel:+420777123456" class="text-amber-300 font-bold hover:underline">+420 777 123 456</a></p>
+      </div>
+
+      <form id="table-form" class="bg-cream text-roast rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl" novalidate>
+        <h3 class="font-serif text-xl font-bold">Rezervace stolu</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="t-guests" class="block text-xs font-bold text-stone-600 mb-1">Počet osob</label>
+            <select id="t-guests" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2.5 text-sm">
+              <option>2 osoby</option><option>4 osoby</option><option>6 osob</option><option>8+ osob (oslava)</option>
+            </select>
+          </div>
+          <div>
+            <label for="t-time" class="block text-xs font-bold text-stone-600 mb-1">Čas příchodu</label>
+            <input id="t-time" type="time" required value="18:30" class="field-input w-full bg-white border border-stone-300 rounded-xl px-3 py-2.5 text-sm">
+          </div>
+        </div>
+        <div>
+          <label for="t-name" class="block text-xs font-bold text-stone-600 mb-1">Jméno</label>
+          <input id="t-name" type="text" required autocomplete="name" placeholder="Eva Dvořáková" class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte prosím jméno pro rezervaci.</p>
+        </div>
+        <div>
+          <label for="t-phone" class="block text-xs font-bold text-stone-600 mb-1">Telefon</label>
+          <input id="t-phone" type="tel" required autocomplete="tel" pattern="[\+\d\s\-]{9,18}" placeholder="+420 777 000 000" class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte platné telefonní číslo.</p>
+        </div>
+        <button type="submit" class="w-full bg-terra hover:bg-orange-700 text-white font-bold py-3.5 rounded-full text-sm transition">
+          Potvrdit rezervaci stolu
+        </button>
+        <p id="t-ok" class="hidden text-xs text-emerald-800 font-bold text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          ✓ Stůl je rezervován! Těšíme se na vás.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-stone-950 text-stone-500 text-xs text-center py-7 px-4">
+    © 2026 Ukázka webu pro restaurace, kavárny a bistra • Připravil <a href="https://c0mbit.github.io" class="text-terra hover:underline">Oleksandr Holovanov</a>
+  </footer>
+
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-cream border-t border-stone-200 p-3 flex gap-2">
+    <a href="tel:+420777123456" class="flex-1 bg-terra text-white font-bold py-3 rounded-full text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-phone"></i> Rezervace
+    </a>
+    <a href="#poledni" class="bg-roast text-white font-semibold px-5 py-3 rounded-full text-sm flex items-center justify-center">
+      Menu
+    </a>
+  </div>
+
+  <script>
+    document.querySelectorAll('.rmenu-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rmenu-btn').forEach(b => {
+          b.className = 'rmenu-btn bg-cream border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full';
+        });
+        btn.className = 'rmenu-btn bg-roast text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full';
+        document.querySelectorAll('.rmenu-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('rm-' + btn.dataset.menu).classList.remove('hidden');
+      });
+    });
+    const tf = document.getElementById('table-form');
+    tf.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!tf.checkValidity()) { tf.reportValidity(); return; }
+      document.getElementById('t-ok').classList.remove('hidden');
+      tf.reset();
+    });
+  </script>
+</body>
+</html>

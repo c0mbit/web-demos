@@ -1,155 +1,443 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autoservis & Pneuservis Plzeň | Rychlý a spolehlivý servis vozů</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoservis &amp; Pneuservis PRO | Opravy všech značek &amp; Odtah 24/7</title>
+  <meta name="description" content="Spolehlivý autoservis, pneuservis, autodiagnostika a non-stop odtahová služba. Férové ceny předem a opravy bez zbytečného čekání.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+    details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content { transition: block-size 0.28s ease, content-visibility 0.28s ease; transition-behavior: allow-discrete; }
+    }
+    .field-input:user-invalid { border-color: #ef4444; background-color: rgba(239, 68, 68, 0.08); }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .field-input:user-valid { border-color: #22c55e; }
+    .error-msg { display: none; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased pb-20 md:pb-0">
 
-    <!-- Header / Navbar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-wrench text-blue-600 text-2xl"></i>
-                <span class="text-xl font-bold tracking-tight text-slate-900">Autoservis<span class="text-blue-600">Plzeň</span></span>
-            </div>
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                <a href="#sluzby" class="hover:text-blue-600 transition">Služby</a>
-                <a href="#cenik" class="hover:text-blue-600 transition">Orientační ceník</a>
-                <a href="#kontakt" class="hover:text-blue-600 transition">Kde nás najdete</a>
-            </div>
-            <a href="tel:+420777000000" class="inline-flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold text-sm transition shadow-sm">
-                <i class="fa-solid fa-phone"></i>
-                <span>Zavolat servis</span>
-            </a>
+  <!-- Demo Preview Strip -->
+  <div class="bg-amber-500 text-zinc-950 text-xs font-bold py-1.5 px-4 text-center">
+    UKÁZKOVÝ NÁVRH WEBU — Připraveno na míru do 48 hodin | Ukázka pro autoservisy, pneuservisy a odtahové služby
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-amber-500 text-zinc-950 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-amber-500/20">
+          <i class="fa-solid fa-wrench"></i>
         </div>
-    </header>
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold tracking-tight text-white">AUTOSERVIS <span class="text-amber-400">PRO</span></span>
+          <span class="block text-[11px] text-zinc-400 font-medium">Servis • Pneu • Odtah 24/7</span>
+        </div>
+      </a>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-20 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <span class="inline-block bg-blue-600/30 border border-blue-400/40 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
-                Poctivý autoservis v Plzni s tradicí
-            </span>
-            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-                Váš vůz v bezpečných rukou. <br><span class="text-blue-400">Rychle, kvalitně a za férové ceny.</span>
-            </h1>
-            <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-8">
-                Kompletní mechanické práce, pneuservis, počítačová diagnostika a příprava na STK v Plzni. Objednání bez zbytečného čekání.
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300" aria-label="Hlavní navigace">
+        <a href="#sluzby" class="hover:text-amber-400 transition">Služby</a>
+        <a href="#cenik" class="hover:text-amber-400 transition">Ceník</a>
+        <a href="#recenze" class="hover:text-amber-400 transition">Reference</a>
+        <a href="#faq" class="hover:text-amber-400 transition">Časté dotazy</a>
+        <a href="#kontakt" class="hover:text-amber-400 transition">Kontakt</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+420777123456" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm px-4 py-2.5 rounded-xl transition shadow-lg shadow-amber-500/20">
+          <i class="fa-solid fa-phone"></i>
+          <span class="hidden sm:inline">+420 777 123 456</span>
+          <span class="sm:hidden">Zavolat</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-zinc-800">
+    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=80"
+         alt="Moderní autodílna a zvedák při servisu osobního automobilu"
+         fetchpriority="high"
+         width="1600" height="900"
+         class="absolute inset-0 w-full h-full object-cover opacity-30">
+    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/80 to-zinc-950/60"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 bg-zinc-900/90 border border-amber-500/40 text-amber-400 text-xs font-bold px-3.5 py-1.5 rounded-full mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          VOLNÉ TERMÍNY TENTO TÝDEN • ODTAH NON-STOP 24/7
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
+          Poctivý autoservis, kde <span class="text-amber-400">víte cenu předem.</span>
+        </h1>
+        <p class="text-lg text-zinc-300 max-w-xl mb-8 leading-relaxed">
+          Kompletní mechanické opravy všech značek, počítačová diagnostika, pneuservis a vyřízení STK. Žádné skryté položky — na všem se domluvíme dříve, než vezmeme klíč do ruky.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="tel:+420777123456" class="inline-flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-7 py-4 rounded-xl text-base transition shadow-xl shadow-amber-500/20">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Objednat servis telefonicky</span>
+          </a>
+          <a href="#cenik" class="inline-flex items-center justify-center gap-2 bg-zinc-900/90 hover:bg-zinc-800 text-white border border-zinc-700 font-semibold px-6 py-4 rounded-xl text-base transition">
+            <span>Zobrazit orientační ceník</span>
+            <i class="fa-solid fa-arrow-down text-amber-400 text-sm"></i>
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-zinc-800/90">
+          <div>
+            <p class="text-2xl font-extrabold text-white">4.9 ★</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Hodnocení zákazníků</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-amber-400">24–48 h</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Běžné opravy vozu</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-white">2 roky</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Záruka na díly i práci</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Service Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-2xl">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-lg font-bold text-white">Rychlá poptávka opravy</h2>
+            <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">Odpověď do 30 min</span>
+          </div>
+          <form id="quick-form" class="space-y-4" novalidate>
+            <div>
+              <label for="car-model" class="block text-xs font-semibold text-zinc-300 mb-1">Značka a model vozu</label>
+              <input id="car-model" name="car_model" type="text" required placeholder="Např. Škoda Octavia III 2.0 TDI"
+                     class="field-input w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+              <p class="error-msg text-xs text-red-400 mt-1">Zadejte prosím značku a model vozu.</p>
+            </div>
+            <div>
+              <label for="phone-in" class="block text-xs font-semibold text-zinc-300 mb-1">Váš telefon</label>
+              <span class="block text-[11px] text-zinc-500 mb-1">Formát: +420 777 123 456</span>
+              <input id="phone-in" name="phone" type="tel" required autocomplete="tel" pattern="[\+\d\s\-]{9,18}" placeholder="+420 777 000 000"
+                     class="field-input w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+              <p class="error-msg text-xs text-red-400 mt-1">Zadejte platné telefonní číslo (alespoň 9 číslic).</p>
+            </div>
+            <div>
+              <label for="service-type" class="block text-xs font-semibold text-zinc-300 mb-1">Jakou službu potřebujete?</label>
+              <select id="service-type" name="service" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option>Výměna oleje a filtrů</option>
+                <option>Pneuservis / přezutí</option>
+                <option>Brzdy a podvozek</option>
+                <option>Počítačová diagnostika</option>
+                <option>Příprava a vyřízení STK</option>
+                <option>Odtahová služba / porucha</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold py-3.5 rounded-xl text-sm transition">
+              Zavolejte mi zpět s odhadem ceny
+            </button>
+            <p id="form-success" class="hidden text-xs text-emerald-400 font-semibold text-center bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3">
+              ✓ Poptávka přijata! Technik Vám brzy zavolá s termínem a cenou.
             </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="tel:+420777000000" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-blue-500 hover:bg-blue-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition text-base">
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <span>Rychlá konzultace: +420 777 ...</span>
-                </a>
-                <a href="#sluzby" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition text-base">
-                    <span>Přehled služeb</span>
-                    <i class="fa-solid fa-arrow-down"></i>
-                </a>
-            </div>
+          </form>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Trust Badges -->
-    <div class="bg-white border-b border-slate-200 py-6">
-        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-                <p class="text-2xl font-bold text-blue-600">100%</p>
-                <p class="text-xs text-slate-500 font-medium">Férové nacenění předem</p>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-blue-600">24-48h</p>
-                <p class="text-xs text-slate-500 font-medium">Běžné opravy vozidel</p>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-blue-600">Záruka</p>
-                <p class="text-xs text-slate-500 font-medium">Na všechny díly i práci</p>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-blue-600">Plzeň</p>
-                <p class="text-xs text-slate-500 font-medium">Snadná dostupnost</p>
-            </div>
-        </div>
+  <!-- Services Grid with Verified Photography -->
+  <section id="sluzby" class="py-16 md:py-24 max-w-6xl mx-auto px-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Kompletní péče o vůz</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">Co pro váš automobil zajistíme</h2>
+      </div>
+      <p class="text-zinc-400 max-w-md text-sm">Pracujeme s originálními i prověřenými náhradními díly. Staré vyměněné díly vám vždy ukážeme.</p>
     </div>
 
-    <!-- Services Section -->
-    <section id="sluzby" class="py-16 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-slate-900 mb-3">Naše hlavní služby</h2>
-            <p class="text-slate-600">Vše pro bezproblémový chod vašeho automobilu pod jednou střechou.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden group hover:border-amber-500/50 transition">
+        <div class="aspect-[16/10] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80"
+               alt="Detail motoru automobilu při servisní prohlídce"
+               loading="lazy" width="900" height="563"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
-                    <i class="fa-solid fa-car-battery"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Pravidelný servis & Oleje</h3>
-                <p class="text-slate-600 text-sm">Výměna motorového oleje, filtrů, brzdových destiček, kapalin a kontrola podvozku.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
-                    <i class="fa-solid fa-microchip"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Autodiagnostika</h3>
-                <p class="text-slate-600 text-sm">Přesná počítačová diagnostika všech značek. Rychlé odhalení závad řídících jednotek a senzorů.</p>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
-                    <i class="fa-solid fa-compact-disc"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2">Pneuservis & Geometrie</h3>
-                <p class="text-slate-600 text-sm">Přezutí, vyvážení, oprava defektů a seřízení geometrie kol pro bezpečnější jízdu.</p>
-            </div>
+        <div class="p-6">
+          <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-oil-can"></i> Mechanika &amp; Motory
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Pravidelný servis, rozvody &amp; brzdy</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Výměny olejů a filtrů, brzdových kotoučů a destiček, spojek, rozvodových sad, tlumičů i generální opravy podvozku.</p>
         </div>
-    </section>
+      </article>
 
-    <!-- Contact & Map -->
-    <section id="kontakt" class="bg-slate-900 text-white py-16 px-4">
-        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <article class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden group hover:border-amber-500/50 transition">
+        <div class="aspect-[16/10] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=900&q=80"
+               alt="Pneuservis a kontrola kol automobilu"
+               loading="lazy" width="900" height="563"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <div class="p-6">
+          <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-compact-disc"></i> Pneuservis &amp; Geometrie
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Přezutí, vyvážení &amp; 3D geometrie</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Sezónní přezutí osobních i dodávkových vozů, opravy defektů, kontrola TPMS senzorů a sezónní uskladnění pneumatik.</p>
+        </div>
+      </article>
+
+      <article class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden group hover:border-amber-500/50 transition">
+        <div class="aspect-[16/10] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=900&q=80"
+               alt="Diagnostika a příprava vozu na STK"
+               loading="lazy" width="900" height="563"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <div class="p-6">
+          <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-microchip"></i> Diagnostika &amp; STK
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Autodiagnostika &amp; STK na klíč</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Profesionální načtení řídících jednotek, servis a plnění klimatizací, příprava vozu a kompletní vyřízení STK i emisí.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interactive Pricing Table -->
+  <section id="cenik" class="py-16 md:py-20 bg-zinc-900/60 border-y border-zinc-800">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Transparentní ceny</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">Orientační ceník služeb</h2>
+        <p class="text-zinc-400 text-sm mt-2">Přesnou cenu vám vždy potvrdíme telefonicky před zahájením prací.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Kategorie ceníku">
+        <button type="button" data-tab="mechanika" class="price-tab bg-amber-500 text-zinc-950 font-bold text-sm px-5 py-2.5 rounded-xl transition">Mechanické práce</button>
+        <button type="button" data-tab="pneu" class="price-tab bg-zinc-800 text-zinc-300 hover:bg-zinc-700 font-semibold text-sm px-5 py-2.5 rounded-xl transition">Pneuservis</button>
+        <button type="button" data-tab="diag" class="price-tab bg-zinc-800 text-zinc-300 hover:bg-zinc-700 font-semibold text-sm px-5 py-2.5 rounded-xl transition">Diagnostika &amp; STK</button>
+      </div>
+
+      <div id="tab-mechanika" class="tab-panel bg-zinc-950 border border-zinc-800 rounded-2xl divide-y divide-zinc-800/80">
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Výměna motorového oleje + olejový filtr</p><p class="text-xs text-zinc-400">Práce + reset servisního intervalu (bez materiálu)</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 690 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Výměna brzdových destiček (1 náprava)</p><p class="text-xs text-zinc-400">Včetně očištění a promazání vodítek třmenů</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 950 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Mechanická práce — hodinová sazba</p><p class="text-xs text-zinc-400">Osobní a lehká užitková vozidla</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">750 Kč / hod</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Výměna rozvodové sady</p><p class="text-xs text-zinc-400">Včetně vodní pumpy a chladicí kapaliny (dle motorizace)</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 3 500 Kč</span>
+        </div>
+      </div>
+
+      <div id="tab-pneu" class="tab-panel hidden bg-zinc-950 border border-zinc-800 rounded-2xl divide-y divide-zinc-800/80">
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Kompletní přezutí 4 kol (plechové disky)</p><p class="text-xs text-zinc-400">Demontáž, přezutí, vyvážení, montáž na vůz</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">890 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Kompletní přezutí 4 kol (ALU disky do 18")</p><p class="text-xs text-zinc-400">Včetně lepených závaží a kontroly ventilků</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">1 090 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Oprava defektu pneumatiky</p><p class="text-xs text-zinc-400">Profesionální hříbek zevnitř + vyvážení kola</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 350 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Sezónní uskladnění sady kol</p><p class="text-xs text-zinc-400">Suchý sklad na 1 sezónu (6 měsíců)</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">600 Kč</span>
+        </div>
+      </div>
+
+      <div id="tab-diag" class="tab-panel hidden bg-zinc-950 border border-zinc-800 rounded-2xl divide-y divide-zinc-800/80">
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Počítačová diagnostika všech značek</p><p class="text-xs text-zinc-400">Načtení chyb, živá data a konzultace řešení</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">500 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Příprava a zajištění STK + Emise</p><p class="text-xs text-zinc-400">Prohlídka vozu + vyřízení na stanici STK bez starostí</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 1 200 Kč + poplatek</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Plnění a dezinfekce klimatizace</p><p class="text-xs text-zinc-400">Vakuový test těsnosti, doplnění chladiva R134a / R1234yf</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 990 Kč</span>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div><p class="font-bold text-white">Odtahová služba 24/7 (výjezd v regionu)</p><p class="text-xs text-zinc-400">Při opravě u nás zvýhodněná sazba odtahu</p></div>
+          <span class="font-extrabold text-amber-400 whitespace-nowrap">od 1 400 Kč</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="recenze" class="py-16 md:py-20 max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Ověřené recenze</span>
+      <h2 class="text-3xl font-extrabold text-white mt-2">Proč se k nám řidiči vrací</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">„Rychlá domluva, auto mi vzali hned druhý den a cena přesně seděla s tím, co jsme si řekli po telefonu. Konečně férový mechanik.“</p>
+        <p class="text-xs font-bold text-zinc-400">— Petr K., Škoda Superb</p>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">„Zůstala jsem stát s nepojízdným autem v neděli večer. Do 40 minut přijela odtahovka a v úterý jsem už zase jezdila. Moc děkuji!“</p>
+        <p class="text-xs font-bold text-zinc-400">— Jana M., VW Golf</p>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+        <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">„Přezutí na počkání za 25 minut, navíc mě upozornili na sjeté přední destičky. Vše vyřešeno na jedničku.“</p>
+        <p class="text-xs font-bold text-zinc-400">— Tomáš N., Ford Focus</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion (Native details) -->
+  <section id="faq" class="py-14 max-w-3xl mx-auto px-4" aria-labelledby="faq-heading">
+    <h2 id="faq-heading" class="text-2xl md:text-3xl font-extrabold text-white text-center mb-8">Časté dotazy</h2>
+    <div class="space-y-3">
+      <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+        <summary class="font-bold text-white text-sm sm:text-base justify-between">
+          <span>Jak rychle dostanu termín na opravu?</span>
+          <i class="fa-solid fa-chevron-down chevron text-amber-400 text-xs"></i>
+        </summary>
+        <p class="text-sm text-zinc-400 mt-3 leading-relaxed">Běžný servis (oleje, brzdy, pneuservis) řešíme obvykle do 24–48 hodin. Akutní poruchy a odtahy řešíme přednostně.</p>
+      </details>
+      <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+        <summary class="font-bold text-white text-sm sm:text-base justify-between">
+          <span>Dozvím se přesnou cenu před začátkem opravy?</span>
+          <i class="fa-solid fa-chevron-down chevron text-amber-400 text-xs"></i>
+        </summary>
+        <p class="text-sm text-zinc-400 mt-3 leading-relaxed">Ano, vždy. Po prohlídce vozu vám zavoláme přesný rozpočet na díly i práci. Bez vašeho odsouhlasení nic neměníme.</p>
+      </details>
+      <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+        <summary class="font-bold text-white text-sm sm:text-base justify-between">
+          <span>Opravujete i starší vozy nebo dodávky?</span>
+          <i class="fa-solid fa-chevron-down chevron text-amber-400 text-xs"></i>
+        </summary>
+        <p class="text-sm text-zinc-400 mt-3 leading-relaxed">Servisujeme všechny běžné evropské, japonské i korejské osobní vozy a lehká užitková auta do 3,5 tuny.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact & Map -->
+  <section id="kontakt" class="py-16 bg-zinc-900 border-t border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Kde nás najdete</span>
+        <h2 class="text-3xl font-extrabold text-white mt-2 mb-6">Zavolejte nebo se zastavte</h2>
+        <div class="space-y-4 text-sm text-zinc-300">
+          <div class="flex items-start gap-3.5">
+            <i class="fa-solid fa-phone text-amber-400 mt-1"></i>
             <div>
-                <span class="text-blue-400 text-xs font-bold uppercase tracking-wider">Máte dotaz nebo poruchu?</span>
-                <h2 class="text-3xl font-extrabold mt-2 mb-6">Zastavte se u nás nebo zavolejte</h2>
-                <div class="space-y-4 text-slate-300">
-                    <div class="flex items-start space-x-3">
-                        <i class="fa-solid fa-location-dot text-blue-400 mt-1"></i>
-                        <span>Plzeň a okolí</span>
-                    </div>
-                    <div class="flex items-start space-x-3">
-                        <i class="fa-solid fa-clock text-blue-400 mt-1"></i>
-                        <span>Po - Pá: 8:00 - 17:00</span>
-                    </div>
-                    <div class="flex items-start space-x-3">
-                        <i class="fa-solid fa-phone text-blue-400 mt-1"></i>
-                        <span class="font-bold text-white text-lg">+420 777 000 000</span>
-                    </div>
-                </div>
+              <p class="font-bold text-white">Telefon &amp; Odtah 24/7</p>
+              <a href="tel:+420777123456" class="text-amber-400 font-bold text-base hover:underline">+420 777 123 456</a>
             </div>
-
-            <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
-                <h3 class="text-xl font-bold mb-4">Rychlý kontakt pro zákazníky</h3>
-                <p class="text-sm text-slate-400 mb-6">Napište nám stručně, co váš vůz potřebuje, a my se vám ozveme zpět.</p>
-                <div class="space-y-4">
-                    <input type="text" placeholder="Vaše jméno" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
-                    <input type="tel" placeholder="Telefonní číslo" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500">
-                    <textarea placeholder="Popis závady / model vozu" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"></textarea>
-                    <button class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition text-sm">
-                        Odeslat nezávaznou poptávku
-                    </button>
-                </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <i class="fa-solid fa-clock text-amber-400 mt-1"></i>
+            <div>
+              <p class="font-bold text-white">Otevírací doba dílny</p>
+              <p class="text-zinc-400">Po – Pá: 7:30 – 17:30 | So: dle dohody | Odtah: 24/7</p>
             </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
+            <div>
+              <p class="font-bold text-white">Adresa provozovny</p>
+              <p class="text-zinc-400">Průmyslová 42, Vaše město (pohodlné parkování přímo před dílnou)</p>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-500 text-xs py-6 text-center border-t border-slate-900">
-        <p>&copy; 2026 Autoservis Plzeň. Všechna práva vyhrazena. Vytvořeno s důrazem na rychlost a mobilní zobrazení.</p>
-    </footer>
+      <!-- Interactive Google Maps Placeholder -->
+      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 text-center">
+        <div class="aspect-[16/10] rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center p-6 relative overflow-hidden">
+          <i class="fa-solid fa-map-location-dot text-4xl text-amber-400 mb-3"></i>
+          <p class="font-bold text-white text-base">Interaktivní Google Mapa Vaší dílny</p>
+          <p class="text-xs text-zinc-400 mt-1 max-w-xs">Zákazník jedním kliknutím spustí navigaci přímo k vašim vratům z Google Maps nebo Mapy.cz.</p>
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+            <i class="fa-solid fa-diamond-turn-right text-amber-400"></i> Spustit navigaci
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- Footer -->
+  <footer class="bg-zinc-950 border-t border-zinc-900 py-8 text-center text-xs text-zinc-500 px-4">
+    <p>© 2026 Ukázková webová prezentace pro autoservisy • Připravil <a href="https://c0mbit.github.io" class="text-amber-400 hover:underline font-semibold">Oleksandr Holovanov</a></p>
+  </footer>
+
+  <!-- Mobile Sticky 1-Tap Call Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-zinc-950/95 backdrop-blur border-t border-zinc-800 p-3 flex gap-2.5">
+    <a href="tel:+420777123456" class="flex-1 inline-flex items-center justify-center gap-2 bg-amber-500 text-zinc-950 font-extrabold py-3 rounded-xl text-sm shadow-lg">
+      <i class="fa-solid fa-phone"></i> Zavolat servis
+    </a>
+    <a href="#kontakt" class="inline-flex items-center justify-center gap-2 bg-zinc-800 text-white font-semibold px-4 py-3 rounded-xl text-sm">
+      <i class="fa-solid fa-location-dot text-amber-400"></i> Mapa
+    </a>
+  </div>
+
+  <script>
+    // Interactive Price Tabs
+    document.querySelectorAll('.price-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.price-tab').forEach(b => {
+          b.className = 'price-tab bg-zinc-800 text-zinc-300 hover:bg-zinc-700 font-semibold text-sm px-5 py-2.5 rounded-xl transition';
+        });
+        btn.className = 'price-tab bg-amber-500 text-zinc-950 font-bold text-sm px-5 py-2.5 rounded-xl transition';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Accessible Demo Form Handling
+    const form = document.getElementById('quick-form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      document.getElementById('form-success').classList.remove('hidden');
+      form.reset();
+    });
+  </script>
 </body>
 </html>

@@ -1,141 +1,277 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kadeřnické & Beauty Studio | Ukázkový Web</title>
+  <title>Atelier Lumière | Kadeřnictví, Barber &amp; Kosmetický salon</title>
+  <meta name="description" content="Moderní kadeřnické, barber a kosmetické studio. Precizní střihy, balayage, profesionální péče o pleť a snadné objednání online či telefonicky.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            espresso: '#1C1917',
+            gold: '#B48A5A'
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chevron { transform: rotate(180deg); }
+    details > summary .chevron { transition: transform 0.2s ease; }
+    .field-input:user-invalid { border-color: #dc2626; background-color: #fef2f2; }
+    .field-input:user-invalid + .error-msg { display: block; }
+    .error-msg { display: none; }
   </style>
 </head>
-<body class="bg-stone-50 text-stone-900 pb-24">
+<body class="bg-ivory text-espresso font-sans antialiased pb-20 md:pb-0">
 
-  <!-- Top Notification -->
-  <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4 text-center tracking-wide">
-    ✨ Ukázkový mobilní web pro moderní salon / studio v Plzni
+  <div class="bg-espresso text-amber-200/90 text-xs font-medium py-1.5 px-4 text-center tracking-wide">
+    UKÁZKA WEBU PRO KADEŘNICTVÍ, KOSMETIKU &amp; BARBER SHOPY — Přizpůsobení na míru do 48 hodin
   </div>
 
-  <!-- Hero Header -->
-  <header class="relative bg-gradient-to-b from-stone-100 to-stone-50 border-b border-stone-200 py-12 px-6 text-center">
-    <div class="max-w-md mx-auto">
-      <span class="inline-block px-3 py-1 bg-rose-100 text-rose-800 text-xs font-semibold rounded-full uppercase tracking-widest mb-4">
-        Studio Krásy & Kadeřnictví
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold text-stone-900 leading-tight mb-3">
-        Exkluzivní péče o Vaše vlasy a krásu
-      </h1>
-      <p class="text-stone-600 text-sm mb-6">
-        Profesionální střihy, barvení, péče a styling v příjemném prostředí v centru Plzně.
-      </p>
-
-      <!-- Instant Mobile Action Button -->
-      <a href="tel:+420700000000" class="inline-flex items-center justify-center w-full py-4 px-6 bg-stone-900 hover:bg-stone-800 text-white font-medium rounded-xl shadow-lg transition-transform active:scale-95 space-x-2">
-        <i class="fas fa-phone-alt text-rose-400"></i>
-        <span>Objednat se: +420 700 000 000</span>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl font-bold tracking-tight text-espresso">
+        Atelier <span class="text-gold italic">Lumière</span>
       </a>
-      <p class="text-xs text-stone-500 mt-2">Nebo nám napište na WhatsApp</p>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600" aria-label="Hlavní navigace">
+        <a href="#sluzby" class="hover:text-espresso transition">Služby</a>
+        <a href="#cenik" class="hover:text-espresso transition">Ceník</a>
+        <a href="#galerie" class="hover:text-espresso transition">Ateliér</a>
+        <a href="#rezervace" class="hover:text-espresso transition">Rezervace</a>
+      </nav>
+      <a href="#rezervace" class="bg-espresso hover:bg-stone-800 text-ivory text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition">
+        Objednat termín
+      </a>
     </div>
   </header>
 
-  <!-- Key Advantages -->
-  <section class="max-w-md mx-auto px-6 py-8">
-    <div class="grid grid-cols-3 gap-3 text-center">
-      <div class="bg-white p-3 rounded-xl border border-stone-100 shadow-sm">
-        <i class="fas fa-gem text-rose-500 text-xl mb-1"></i>
-        <div class="text-xs font-bold text-stone-800">Prémiová kosmetika</div>
-      </div>
-      <div class="bg-white p-3 rounded-xl border border-stone-100 shadow-sm">
-        <i class="fas fa-clock text-rose-500 text-xl mb-1"></i>
-        <div class="text-xs font-bold text-stone-800">Krátké lhůty</div>
-      </div>
-      <div class="bg-white p-3 rounded-xl border border-stone-100 shadow-sm">
-        <i class="fas fa-heart text-rose-500 text-xl mb-1"></i>
-        <div class="text-xs font-bold text-stone-800">100% péče</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services & Price List -->
-  <section class="max-w-md mx-auto px-6 py-4">
-    <h2 class="text-2xl font-bold text-stone-900 mb-4">Ceník vybraných služeb</h2>
-    <div class="space-y-3">
-      <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex justify-between items-center">
-        <div>
-          <div class="font-semibold text-stone-800 text-sm">Dámský střih & styling</div>
-          <div class="text-xs text-stone-500">Mytí, střih, masáž hlavy, foukaná</div>
-        </div>
-        <div class="text-right">
-          <span class="font-bold text-stone-900 text-sm">od 650 Kč</span>
-        </div>
-      </div>
-
-      <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex justify-between items-center">
-        <div>
-          <div class="font-semibold text-stone-800 text-sm">Barvení & Balayage</div>
-          <div class="text-xs text-stone-500">Šetrné prémiové barvy, tónování</div>
-        </div>
-        <div class="text-right">
-          <span class="font-bold text-stone-900 text-sm">od 1 200 Kč</span>
-        </div>
-      </div>
-
-      <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex justify-between items-center">
-        <div>
-          <div class="font-semibold text-stone-800 text-sm">Pánský střih & úprava vousů</div>
-          <div class="text-xs text-stone-500">Mytí, střih nůžkami/strojkem, kolínská</div>
-        </div>
-        <div class="text-right">
-          <span class="font-bold text-stone-900 text-sm">od 390 Kč</span>
-        </div>
-      </div>
-
-      <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex justify-between items-center">
-        <div>
-          <div class="font-semibold text-stone-800 text-sm">Hloubková regenerační kúra</div>
-          <div class="text-xs text-stone-500">Výživa a posílení unavených vlasů</div>
-        </div>
-        <div class="text-right">
-          <span class="font-bold text-stone-900 text-sm">od 450 Kč</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Location & Hours -->
-  <section class="max-w-md mx-auto px-6 py-6">
-    <div class="bg-stone-100 rounded-2xl p-5 border border-stone-200">
-      <h3 class="font-bold text-stone-900 text-base mb-3 flex items-center space-x-2">
-        <i class="fas fa-map-marker-alt text-rose-600"></i>
-        <span>Kde nás najdete</span>
-      </h3>
-      <p class="text-xs text-stone-700 leading-relaxed mb-3">
-        Centrum Plzně (parkování přímo před studiem)<br>
-        Otevřeno Po–Pá: 8:00 – 19:00 | So: dle objednání
+  <!-- Editorial Hero -->
+  <section class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-6">
+      <p class="text-gold text-xs font-bold uppercase tracking-[0.2em] mb-4">Kadeřnictví • Barber • Kosmetika</p>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-espresso mb-6">
+        Krása a styl, který <span class="italic text-gold">podtrhne</span> vaši osobnost.
+      </h1>
+      <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+        Dopřejte si chvíli pro sebe v klidném prostředí našeho studia. Pracujeme se šetrnou prémiovou kosmetikou a každému klientovi věnujeme individuální konzultaci.
       </p>
-      <a href="https://maps.google.com" target="_blank" class="text-xs font-semibold text-rose-700 hover:underline flex items-center space-x-1">
-        <span>Otevřít navigaci v Mapách</span>
-        <i class="fas fa-arrow-right text-[10px]"></i>
-      </a>
+      <div class="flex flex-col sm:flex-row gap-3.5">
+        <a href="tel:+420777123456" class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-stone-800 text-ivory font-semibold px-7 py-3.5 rounded-full text-sm transition shadow-lg shadow-stone-900/15">
+          <i class="fa-solid fa-phone text-gold"></i> Zavolat: +420 777 123 456
+        </a>
+        <a href="#cenik" class="inline-flex items-center justify-center gap-2 border border-stone-300 hover:border-espresso text-espresso font-semibold px-7 py-3.5 rounded-full text-sm transition">
+          Prohlédnout ceník
+        </a>
+      </div>
+      <div class="mt-8 flex items-center gap-6 text-xs text-stone-500">
+        <span><strong class="text-espresso">4.9 ★</strong> Google recenze</span>
+        <span>•</span>
+        <span><strong class="text-espresso">Po–So</strong> Otevřeno</span>
+        <span>•</span>
+        <span><strong class="text-espresso">Káva &amp; Prosecco</strong> zdarma</span>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80"
+             alt="Moderní interiér kadeřnického a kosmetického studia"
+             fetchpriority="high" width="1600" height="1200"
+             class="w-full h-full object-cover">
+        <div class="absolute bottom-4 left-4 right-4 bg-ivory/95 backdrop-blur rounded-2xl p-4 flex items-center justify-between shadow-lg">
+          <div>
+            <p class="text-xs text-stone-500">Nejbližší volný termín</p>
+            <p class="text-sm font-bold text-espresso">Zítra od 10:30 • Online či telefonicky</p>
+          </div>
+          <a href="#rezervace" class="bg-gold text-white text-xs font-bold px-4 py-2 rounded-full">Rezervovat</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Sticky Bottom Quick Call Bar -->
-  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 p-3 shadow-2xl z-50">
-    <div class="max-w-md mx-auto flex space-x-2">
-      <a href="tel:+420700000000" class="flex-1 bg-stone-900 text-white text-center py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center space-x-2 shadow-md">
-        <i class="fas fa-phone-alt text-rose-400"></i>
-        <span>Rychle zavolat</span>
-      </a>
-      <a href="https://wa.me/420700000000" class="bg-emerald-600 text-white py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center space-x-2 shadow-md">
-        <i class="fab fa-whatsapp text-lg"></i>
-        <span>WhatsApp</span>
-      </a>
+  <!-- 3 Pillars -->
+  <section id="sluzby" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <p class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Naše specializace</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Péče od hlavy až k patě</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        <article class="group">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+                 alt="Dámské kadeřnictví a barvení vlasů" loading="lazy" width="900" height="675"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-1.5">Dámské kadeřnictví</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Precizní střihy, přirozená balayage, airtouch, tónování a hloubková regenerace vlasů Olaplex.</p>
+        </article>
+        <article class="group">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80"
+                 alt="Pánský střih a úprava vousů v barber shopu" loading="lazy" width="900" height="675"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-1.5">Pánské střihy &amp; Barber</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Klasické i skin-fade střihy, úprava vousů břitvou, horký ručník (Hot Towel) a pánská péče o pleť.</p>
+        </article>
+        <article class="group">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-4">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+                 alt="Kosmetické ošetření pleti v salonu" loading="lazy" width="900" height="675"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <h3 class="font-serif text-xl font-bold mb-1.5">Kosmetika &amp; Obočí</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Hloubkové čištění pleti, anti-age masáže, laminace obočí, lash lifting a svatební i večerní líčení.</p>
+        </article>
+      </div>
     </div>
+  </section>
+
+  <!-- Interactive Service Menu -->
+  <section id="cenik" class="py-16 md:py-20 max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <p class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Menu služeb</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Ceník procedur</h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <button type="button" data-cat="damske" class="menu-btn bg-espresso text-ivory text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition">Dámské</button>
+      <button type="button" data-cat="barber" class="menu-btn bg-white border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition">Pánské &amp; Barber</button>
+      <button type="button" data-cat="kosmetika" class="menu-btn bg-white border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition">Kosmetika</button>
+    </div>
+
+    <div id="cat-damske" class="menu-panel bg-white border border-stone-200 rounded-3xl divide-y divide-stone-100 shadow-sm">
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Dámský střih + mytí + foukaná</p><p class="text-xs text-stone-500">60 min • včetně konzultace a stylingu</p></div><span class="font-serif text-lg font-bold text-gold">890 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Barvení odrostů + střih + foukaná</p><p class="text-xs text-stone-500">120 min • šetrné barvy bez amoniaku</p></div><span class="font-serif text-lg font-bold text-gold">1 790 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Balayage / Airtouch kompletní péče</p><p class="text-xs text-stone-500">180–210 min • včetně tónování a masky</p></div><span class="font-serif text-lg font-bold text-gold">od 2 990 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Společenský nebo svatební účes</p><p class="text-xs text-stone-500">60 min • dlouhotrvající fixace</p></div><span class="font-serif text-lg font-bold text-gold">1 190 Kč</span></div>
+    </div>
+
+    <div id="cat-barber" class="menu-panel hidden bg-white border border-stone-200 rounded-3xl divide-y divide-stone-100 shadow-sm">
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Pánský střih (nůžky / fade) + mytí</p><p class="text-xs text-stone-500">40 min • masáž hlavy a styling</p></div><span class="font-serif text-lg font-bold text-gold">550 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Úprava vousů + Hot Towel</p><p class="text-xs text-stone-500">30 min • kontury břitvou, olej na vousy</p></div><span class="font-serif text-lg font-bold text-gold">420 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Kombo Střih + Vousy + Káva/Rum</p><p class="text-xs text-stone-500">65 min • kompletní pánský rituál</p></div><span class="font-serif text-lg font-bold text-gold">890 Kč</span></div>
+    </div>
+
+    <div id="cat-kosmetika" class="menu-panel hidden bg-white border border-stone-200 rounded-3xl divide-y divide-stone-100 shadow-sm">
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Kompletní kosmetické ošetření pleti</p><p class="text-xs text-stone-500">75 min • čištění, masáž obličeje, maska</p></div><span class="font-serif text-lg font-bold text-gold">1 290 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Laminace obočí + barvení</p><p class="text-xs text-stone-500">45 min • výživa keratinem</p></div><span class="font-serif text-lg font-bold text-gold">790 Kč</span></div>
+      <div class="p-5 flex justify-between items-center"><div><p class="font-bold">Lash Lifting řas</p><p class="text-xs text-stone-500">60 min • natočení a výživa přírodních řas</p></div><span class="font-serif text-lg font-bold text-gold">950 Kč</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="galerie" class="py-12 max-w-3xl mx-auto px-4">
+    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-center mb-7">Užitečné informace</h2>
+    <div class="space-y-3">
+      <details class="bg-white border border-stone-200 rounded-2xl p-5">
+        <summary class="font-semibold text-sm sm:text-base"><span>Mohu zakoupit dárkový poukaz?</span><i class="fa-solid fa-chevron-down chevron text-gold text-xs"></i></summary>
+        <p class="text-sm text-stone-600 mt-3">Ano, nabízíme tištěné i elektronické dárkové poukazy na libovolnou částku nebo konkrétní proceduru s platností 6 měsíců.</p>
+      </details>
+      <details class="bg-white border border-stone-200 rounded-2xl p-5">
+        <summary class="font-semibold text-sm sm:text-base"><span>Jak probíhá zrušení nebo přeobjednání termínu?</span><i class="fa-solid fa-chevron-down chevron text-gold text-xs"></i></summary>
+        <p class="text-sm text-stone-600 mt-3">Termín můžete bezplatně přesunout telefonicky nebo přes SMS nejpozději 24 hodin předem.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Reservation & Contact -->
+  <section id="rezervace" class="py-16 bg-espresso text-ivory">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Rezervace &amp; Kontakt</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-5">Těšíme se na vaši návštěvu</h2>
+        <div class="space-y-3 text-sm text-stone-300 mb-6">
+          <p><i class="fa-solid fa-phone text-gold w-6"></i> <a href="tel:+420777123456" class="text-white font-semibold hover:underline">+420 777 123 456</a></p>
+          <p><i class="fa-solid fa-location-dot text-gold w-6"></i> Náměstí Republiky 12, Vaše město</p>
+          <p><i class="fa-solid fa-clock text-gold w-6"></i> Po–Pá: 9:00–19:00 | So: 9:00–14:00</p>
+        </div>
+        <div class="rounded-2xl bg-stone-900 border border-stone-800 p-5 text-xs text-stone-400">
+          <i class="fa-solid fa-map-location-dot text-gold mr-2"></i> Zde vložíme interaktivní Google Mapu a přímý odkaz na váš Instagram / rezervační systém.
+        </div>
+      </div>
+
+      <form id="booking-form" class="bg-ivory text-espresso rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl" novalidate>
+        <h3 class="font-serif text-xl font-bold">Rychlá žádost o termín</h3>
+        <div>
+          <label for="b-name" class="block text-xs font-semibold text-stone-600 mb-1">Jméno</label>
+          <input id="b-name" type="text" required autocomplete="name" placeholder="Karolína Novotná"
+                 class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte prosím své jméno.</p>
+        </div>
+        <div>
+          <label for="b-phone" class="block text-xs font-semibold text-stone-600 mb-1">Telefon</label>
+          <input id="b-phone" type="tel" required autocomplete="tel" pattern="[\+\d\s\-]{9,18}" placeholder="+420 777 000 000"
+                 class="field-input w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+          <p class="error-msg text-xs text-red-600 mt-1">Zadejte platné telefonní číslo.</p>
+        </div>
+        <div>
+          <label for="b-service" class="block text-xs font-semibold text-stone-600 mb-1">Vybraná služba</label>
+          <select id="b-service" class="w-full bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm">
+            <option>Dámský střih / barvení</option>
+            <option>Pánský střih &amp; Barber</option>
+            <option>Kosmetické ošetření</option>
+            <option>Úprava obočí / řas</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-espresso hover:bg-stone-800 text-ivory font-semibold py-3.5 rounded-full text-sm transition">
+          Odeslat žádost o termín
+        </button>
+        <p id="b-ok" class="hidden text-xs text-emerald-700 font-semibold text-center bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          ✓ Děkujeme! Brzy vám termín potvrdíme SMS zprávou.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-stone-950 text-stone-500 text-xs text-center py-7 px-4">
+    © 2026 Ukázka webu pro salony krásy a barber shopy • Připravil <a href="https://c0mbit.github.io" class="text-gold hover:underline">Oleksandr Holovanov</a>
+  </footer>
+
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-ivory/95 backdrop-blur border-t border-stone-200 p-3 flex gap-2.5">
+    <a href="tel:+420777123456" class="flex-1 bg-espresso text-ivory font-semibold py-3 rounded-full text-sm flex items-center justify-center gap-2">
+      <i class="fa-solid fa-phone text-gold"></i> Zavolat salon
+    </a>
+    <a href="#rezervace" class="bg-gold text-white font-semibold px-5 py-3 rounded-full text-sm flex items-center justify-center">
+      Termín
+    </a>
   </div>
 
+  <script>
+    document.querySelectorAll('.menu-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.menu-btn').forEach(b => {
+          b.className = 'menu-btn bg-white border border-stone-300 text-stone-700 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition';
+        });
+        btn.className = 'menu-btn bg-espresso text-ivory text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition';
+        document.querySelectorAll('.menu-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('cat-' + btn.dataset.cat).classList.remove('hidden');
+      });
+    });
+    const bf = document.getElementById('booking-form');
+    bf.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!bf.checkValidity()) { bf.reportValidity(); return; }
+      document.getElementById('b-ok').classList.remove('hidden');
+      bf.reset();
+    });
+  </script>
 </body>
 </html>
